@@ -629,6 +629,8 @@ export function AdminDashboard({
                         <span aria-hidden="true"> · </span>
                         <span>{course.category}</span>
                         <span aria-hidden="true"> · </span>
+                        <span className="font-medium text-[#3B0A59]">{course.mode}</span>
+                        <span aria-hidden="true"> · </span>
                         <span>{course.published ? 'Published' : 'Draft'}</span>
                         {course.featured ? ' · Featured' : ''}
                       </p>

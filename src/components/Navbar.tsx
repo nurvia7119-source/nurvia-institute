@@ -1,7 +1,7 @@
 import { LogOut, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 import type { User } from 'firebase/auth';
-import { NURVIA_LOGO_SRC } from '../data/catalogDefaults';
+import { NURVIA_MARK_SRC } from '../data/catalogDefaults';
 import type { AppView } from '../types';
 
 interface NavbarProps {
@@ -40,13 +40,14 @@ export function Navbar({
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B0A59] focus-visible:ring-offset-2"
         >
           <img
-            src={NURVIA_LOGO_SRC}
+            src={NURVIA_MARK_SRC}
             alt="Nurvia logo"
-            className="h-9 w-9 rounded-sm object-cover object-[60%_28%] border border-[#E6DFD5] bg-[#FAF4EF]"
+            className="h-9 w-auto object-contain shrink-0"
             referrerPolicy="no-referrer"
           />
-          <span className="font-serif text-xl sm:text-[22px] font-bold tracking-tight text-[#3B0A59] whitespace-nowrap shrink-0">
-            Nurvia Institute
+          <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#3B0A59] whitespace-nowrap shrink-0">
+            <span className="hidden xl:inline">Nurvia Professional &amp; Research Institute</span>
+            <span className="xl:hidden">Nurvia Institute</span>
           </span>
         </button>
 
@@ -65,13 +66,6 @@ export function Navbar({
             className="hover:text-[#3B0A59] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b border-transparent hover:border-[#A67C23]"
           >
             Faculty
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('home', 'certificates')}
-            className="hover:text-[#3B0A59] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b border-transparent hover:border-[#A67C23]"
-          >
-            Certificates
           </button>
           {user && (
             <button
@@ -154,13 +148,6 @@ export function Navbar({
             className="block w-full text-left py-2.5 text-sm font-medium text-[#1F1629] border-b border-[#F3EFE9] cursor-pointer"
           >
             Faculty
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('home', 'certificates')}
-            className="block w-full text-left py-2.5 text-sm font-medium text-[#1F1629] border-b border-[#F3EFE9] cursor-pointer"
-          >
-            Certificates
           </button>
           {user && (
             <button

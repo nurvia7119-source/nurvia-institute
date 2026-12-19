@@ -18,15 +18,14 @@ import {
 } from 'firebase/firestore';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminDashboard } from './components/AdminDashboard';
-import { CertificateVerifier } from './components/CertificateVerifier';
 import { CourseModal } from './components/CourseModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { StudentPortal } from './components/StudentPortal';
 import {
-  CERTIFICATE_PREVIEW_IMAGE,
   COVER_IMAGES,
   NURVIA_LOGO_SRC,
+  NURVIA_MARK_SRC,
   OFFICIAL_CATALOG_SEEDS,
 } from './data/catalogDefaults';
 import {
@@ -276,7 +275,7 @@ function NurviaApp() {
                 <img
                   src={NURVIA_LOGO_SRC}
                   alt="Nurvia Professional and Research Institute"
-                  className="h-20 w-auto mx-auto object-contain mix-blend-multiply"
+                  className="h-24 w-auto mx-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
                 <div className="space-y-2">
@@ -355,17 +354,17 @@ function NurviaApp() {
                   <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
                     <div className="flex items-center gap-4">
                       <img
-                        src={NURVIA_LOGO_SRC}
-                        alt="Nurvia Professional and Research Institute official emblem"
-                        className="h-16 sm:h-20 w-auto object-contain mix-blend-multiply shrink-0"
+                        src={NURVIA_MARK_SRC}
+                        alt="Nurvia Professional and Research Institute emblem"
+                        className="h-14 sm:h-16 w-auto object-contain shrink-0"
                         referrerPolicy="no-referrer"
                       />
                       <div className="border-l border-[#D9BA6D] pl-4">
-                        <p className="text-xs tracking-[0.16em] uppercase font-semibold text-[#856117]">
-                          Professional &amp; Research Institute
+                        <p className="text-xs sm:text-sm tracking-[0.12em] uppercase font-semibold text-[#856117]">
+                          Nurvia Professional &amp; Research Institute
                         </p>
                         <p className="text-xs text-[#5F556B] mt-0.5">
-                          Online Certification Programs · Industry-Led Cohorts
+                          100% Online Courses · Industry-Led Cohorts
                         </p>
                       </div>
                     </div>
@@ -389,10 +388,10 @@ function NurviaApp() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleNavigate('home', 'certificates')}
+                        onClick={() => handleNavigate('admin')}
                         className="px-5 py-3.5 text-sm font-medium text-[#3B0A59] border border-[#E6DFD5] bg-white hover:border-[#3B0A59] transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        Verify a Certificate
+                        Admin Portal
                       </button>
                     </div>
                   </div>
@@ -434,10 +433,10 @@ function NurviaApp() {
                   </div>
                   <div className="p-6">
                     <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#1F1629]">
-                      100% Live
+                      100% Online
                     </p>
                     <p className="text-xs text-[#5F556B] mt-1">
-                      Corporate Industry Instructors
+                      All Courses Delivered Online
                     </p>
                   </div>
                   <div className="p-6">
@@ -570,6 +569,10 @@ function NurviaApp() {
                               <span>{course.category}</span>
                               <span aria-hidden="true"> · </span>
                               <span>{course.duration}</span>
+                              <span aria-hidden="true"> · </span>
+                              <span className="font-medium text-[#3B0A59]">
+                                {course.mode}
+                              </span>
                             </p>
 
                             <h3 className="font-serif text-2xl font-semibold text-[#1F1629] leading-snug group-hover:text-[#3B0A59] transition-colors">
@@ -715,40 +718,6 @@ function NurviaApp() {
                 )}
               </div>
             </section>
-
-            {/* CERTIFICATES & VERIFICATION */}
-            <section id="certificates" className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div className="lg:col-span-6 space-y-6">
-                  <p className="text-xs tracking-[0.14em] uppercase font-medium text-[#856117]">
-                    Official Credential Registry
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#1F1629]">
-                    Completion Certificates Recognized &amp; Verifiable
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#4A3F57] leading-relaxed">
-                    Every student who finishes a Nurvia course earns an archival completion certificate signed by their industry instructor and the academic board. Employers and universities can authenticate any credential below using its unique Certificate ID.
-                  </p>
-                  <CertificateVerifier />
-                </div>
-
-                <div className="lg:col-span-6">
-                  <figure>
-                    <div className="border border-[#E6DFD5] bg-[#EAE3D9] overflow-hidden shadow-sm">
-                      <img
-                        src={CERTIFICATE_PREVIEW_IMAGE}
-                        alt="Archival ivory cotton Nurvia certificate frame with gold and plum geometric filigree"
-                        className="w-full h-auto object-cover"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                    <figcaption className="text-xs italic font-serif text-[#5F556B] mt-2.5">
-                      Official Nurvia certificate parchment featuring antique gold and plum seal filigree.
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
           </>
         )}
       </main>
@@ -758,16 +727,14 @@ function NurviaApp() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="bg-[#FAF4EF] p-1.5 rounded-sm inline-flex">
-                <img
-                  src={NURVIA_LOGO_SRC}
-                  alt="Nurvia Professional and Research Institute"
-                  className="h-10 w-10 object-cover object-[60%_28%]"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <span className="font-serif text-2xl font-semibold text-white">
-                Nurvia Institute
+              <img
+                src={NURVIA_MARK_SRC}
+                alt="Nurvia Professional and Research Institute"
+                className="h-11 w-auto object-contain brightness-150 saturate-125 shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <span className="font-serif text-xl sm:text-2xl font-semibold text-white">
+                Nurvia Professional &amp; Research Institute
               </span>
             </div>
             <p className="text-sm text-[#CFC5DA] leading-relaxed max-w-sm">

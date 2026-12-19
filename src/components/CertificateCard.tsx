@@ -93,7 +93,7 @@ export function CertificateCard({
               <img
                 src={NURVIA_LOGO_SRC}
                 alt="Nurvia Professional and Research Institute"
-                className="h-20 sm:h-24 w-auto mx-auto mb-4 object-contain mix-blend-multiply"
+                className="h-24 sm:h-28 w-auto mx-auto mb-4 object-contain"
                 referrerPolicy="no-referrer"
               />
 

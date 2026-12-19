@@ -184,9 +184,15 @@ export function CourseModal({
 
             <div
               className={`grid gap-4 py-5 border-y border-[#E6DFD5] ${
-                course.fee && course.fee.trim() ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'
+                course.fee && course.fee.trim()
+                  ? 'grid-cols-2 sm:grid-cols-4'
+                  : 'grid-cols-2 sm:grid-cols-3'
               }`}
             >
+              <div>
+                <p className="text-xs text-[#5F556B] mb-1">Mode</p>
+                <p className="text-sm font-semibold text-[#3B0A59]">{course.mode}</p>
+              </div>
               <div>
                 <p className="text-xs text-[#5F556B] mb-1">Duration</p>
                 <p className="text-sm font-semibold text-[#1F1629]">{course.duration}</p>
@@ -196,7 +202,7 @@ export function CourseModal({
                 <p className="text-sm font-semibold text-[#1F1629]">{course.level}</p>
               </div>
               {course.fee && course.fee.trim() && (
-                <div className="col-span-2 sm:col-span-1">
+                <div>
                   <p className="text-xs text-[#5F556B] mb-1">Tuition Fee</p>
                   <p className="text-sm font-semibold text-[#3B0A59] tabular-nums">{course.fee}</p>
                 </div>

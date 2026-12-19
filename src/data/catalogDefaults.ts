@@ -24,7 +24,8 @@ export const COVER_IMAGES: Record<CoverKey, { src: string; alt: string; label: s
 };
 
 export const CERTIFICATE_PREVIEW_IMAGE = '/src/assets/images/certificate_seal_bg_1797691733113.jpg';
-export const NURVIA_LOGO_SRC = '/assets/aistudio/nurvia-logo_ad15d044.png';
+export const NURVIA_LOGO_SRC = '/assets/aistudio/nurvia-full-clean.png';
+export const NURVIA_MARK_SRC = '/assets/aistudio/nurvia-mark.png';
 
 export type CourseSeed = Omit<Course, 'createdBy' | 'createdAt' | 'updatedAt'>;
 
@@ -132,7 +133,7 @@ export const OFFICIAL_CATALOG_SEEDS: CourseSeed[] = [
     instructorCompany: '',
     duration: '8 Weeks',
     level: 'Intermediate',
-    mode: 'Hybrid Cohort',
+    mode: 'Live Online',
     schedule: 'Schedule shared upon cohort announcement',
     fee: '',
     certificateTitle: 'Professional Diploma in Human Resource Management',

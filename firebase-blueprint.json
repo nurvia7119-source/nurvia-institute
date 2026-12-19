@@ -1,0 +1,437 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator account allowed to manage courses, enrollments, and certificates.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing student contact information.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Online course offered by Nurvia Professional & Research Institute.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Health Sciences",
+            "Management",
+            "Pharmacy",
+            "IT & Cyber Crime",
+            "Artificial Intelligence",
+            "Marketing & Branding",
+            "Career & Communication"
+          ]
+        },
+        "shortSummary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 2500
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "instructorTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "instructorCompany": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Executive", "All Levels"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Live Online", "Self-Paced Online", "Hybrid Cohort"]
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "fee": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "certificateTitle": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "syllabus": {
+          "type": "array",
+          "description": "Bounded list of up to 12 course module headings."
+        },
+        "coverKey": {
+          "type": "string",
+          "enum": [
+            "health_pharmacy",
+            "cyber_ai",
+            "management_hr",
+            "digital_branding"
+          ]
+        },
+        "courseLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title",
+        "category",
+        "shortSummary",
+        "description",
+        "duration",
+        "level",
+        "mode",
+        "schedule",
+        "certificateTitle",
+        "syllabus",
+        "coverKey",
+        "published",
+        "featured",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student registration record for an online course.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "studentEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "qualification": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["registered", "in_progress", "completed", "cancelled"]
+        },
+        "certificateId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "courseCode",
+        "courseTitle",
+        "category",
+        "studentId",
+        "studentName",
+        "studentEmail",
+        "phone",
+        "qualification",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Publicly verifiable completion certificate issued without exposing student PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 60,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "enrollmentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "instructorCompany": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "issuedDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "issuedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "enrollmentId",
+        "courseId",
+        "courseTitle",
+        "category",
+        "studentId",
+        "studentName",
+        "duration",
+        "issuedDate",
+        "issuedBy",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Allowlist of administrator UIDs with write access to courses and certificates."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student and faculty profile documents containing PII."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Online course catalog publicly readable by prospective students."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Course registrations scoped to the owning student or administrators."
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Completion certificates verifiable by ID with zero PII exposure."
+    }
+  }
+}

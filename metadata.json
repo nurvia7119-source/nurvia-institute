@@ -1,0 +1,6 @@
+{
+  "name": "Nurvia Professional & Research Institute",
+  "description": "Industry-led online courses in Health Sciences, Pharmacy, Management, HR, Artificial Intelligence, Cyber Crime Awareness, and Digital Branding with verified completion certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
